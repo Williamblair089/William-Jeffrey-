@@ -6,11 +6,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blair Nation Bank</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -27,7 +24,7 @@ header {
 }
 
 .container {
-  max-width: 480px;
+  max-width: 500px;
   margin: 25px auto;
   padding: 25px 20px;
   background: white;
@@ -66,6 +63,7 @@ button.secondary {
   font-size: 32px;
   font-weight: bold;
   margin: 20px 0;
+  color: #087443;
 }
 
 .notice {
@@ -84,9 +82,16 @@ button.secondary {
 .history-item {
   text-align: left;
   background: #f1f5f9;
-  padding: 12px;
-  margin: 8px 0;
+  padding: 13px;
+  margin: 10px 0;
   border-radius: 7px;
+  border-left: 4px solid #087443;
+}
+
+.history-amount {
+  color: #087443;
+  font-weight: bold;
+  font-size: 17px;
 }
 
 .hidden {
@@ -117,9 +122,9 @@ footer {
 
 <div class="container hidden" id="register">
   <h2>Create Your Account</h2>
-  <input id="newUsername" type="text" placeholder="Choose a username" autocomplete="username">
-  <input id="newPassword" type="password" placeholder="Create a password" autocomplete="new-password">
-  <input id="confirmPassword" type="password" placeholder="Confirm password" autocomplete="new-password">
+  <input id="newUsername" type="text" placeholder="Choose a username">
+  <input id="newPassword" type="password" placeholder="Create a password">
+  <input id="confirmPassword" type="password" placeholder="Confirm password">
   <button onclick="createAccount()">Create Account</button>
   <button class="secondary" onclick="showLogin()">Back to Login</button>
   <p class="message" id="registerMessage"></p>
@@ -127,8 +132,8 @@ footer {
 
 <div class="container hidden" id="login">
   <h2>Login to Your Account</h2>
-  <input id="loginUsername" type="text" placeholder="Your username" autocomplete="username">
-  <input id="loginPassword" type="password" placeholder="Your password" autocomplete="current-password">
+  <input id="loginUsername" type="text" placeholder="Your username">
+  <input id="loginPassword" type="password" placeholder="Your password">
   <button onclick="login()">Login</button>
   <button class="secondary" onclick="showRegister()">Create Account</button>
   <button class="secondary" onclick="showWelcome()">Back</button>
@@ -138,9 +143,9 @@ footer {
 <div class="container hidden" id="dashboard">
   <h2>Welcome, <span id="displayUsername"></span>!</h2>
   <p>Your Demo Account Balance</p>
-  <div class="balance">$0.00</div>
+  <div class="balance">$400,000.00</div>
   <p class="notice">
-    This is a demonstration account. No real money or banking transactions are available.
+    Demonstration balance only. No real money is held or available.
   </p>
   <button onclick="showHistory()">Transaction History</button>
   <button onclick="showAccount()">My Account</button>
@@ -149,8 +154,60 @@ footer {
 
 <div class="container hidden" id="history">
   <h2>Transaction History</h2>
-  <div id="historyList"></div>
-  <p class="notice">This is demonstration history only. No real transactions are recorded.</p>
+  <p class="notice">
+    All transactions below are fictional examples for demonstration purposes.
+  </p>
+
+  <div class="history-item">
+    <strong>Demo Credit 01</strong>
+    <p>December 1, 2026</p>
+    <div class="history-amount">+$45,000.00</div>
+  </div>
+
+  <div class="history-item">
+    <strong>Demo Credit 02</strong>
+    <p>December 2, 2026</p>
+    <div class="history-amount">+$65,000.00</div>
+  </div>
+
+  <div class="history-item">
+    <strong>Demo Credit 03</strong>
+    <p>December 3, 2026</p>
+    <div class="history-amount">+$35,000.00</div>
+  </div>
+
+  <div class="history-item">
+    <strong>Demo Credit 04</strong>
+    <p>December 4, 2026</p>
+    <div class="history-amount">+$80,000.00</div>
+  </div>
+
+  <div class="history-item">
+    <strong>Demo Credit 05</strong>
+    <p>December 5, 2026</p>
+    <div class="history-amount">+$40,000.00</div>
+  </div>
+
+  <div class="history-item">
+    <strong>Demo Credit 06</strong>
+    <p>December 6, 2026</p>
+    <div class="history-amount">+$55,000.00</div>
+  </div>
+
+  <div class="history-item">
+    <strong>Demo Credit 07</strong>
+    <p>December 7, 2026</p>
+    <div class="history-amount">+$30,000.00</div>
+  </div>
+
+  <div class="history-item">
+    <strong>Demo Credit 08</strong>
+    <p>December 7, 2026</p>
+    <div class="history-amount">+$50,000.00</div>
+  </div>
+
+  <h3>Total Demo Credits: $400,000.00</h3>
+
   <button onclick="showDashboard()">Back to Dashboard</button>
 </div>
 
@@ -159,12 +216,13 @@ footer {
   <p>Username:</p>
   <h3 id="accountUsername"></h3>
   <p>Account Type: Demo Account</p>
-  <p>Account Balance: $0.00</p>
+  <p>Demo Balance: $400,000.00</p>
   <button onclick="showDashboard()">Back to Dashboard</button>
 </div>
 
 <footer>
   © 2026 Blair Nation Bank. All Rights Reserved.
+  <p>Fictional demonstration banking website.</p>
 </footer>
 
 <script>
@@ -197,14 +255,12 @@ function showDashboard() {
 function showHistory() {
   hideAll();
   document.getElementById("history").classList.remove("hidden");
-  document.getElementById("historyList").innerHTML =
-    '<p>No demonstration transactions yet.</p>';
 }
 
 function showAccount() {
-  hideAll();
   document.getElementById("accountUsername").textContent =
     localStorage.getItem("blairUsername");
+  hideAll();
   document.getElementById("account").classList.remove("hidden");
 }
 
@@ -254,12 +310,6 @@ async function createAccount() {
     localStorage.setItem("blairPasswordHash", passwordHash);
     message.style.color = "green";
     message.textContent = "Account created! You can now log in.";
-
-    document.getElementById("loginUsername").value = username;
-    document.getElementById("newUsername").value = "";
-    document.getElementById("newPassword").value = "";
-    document.getElementById("confirmPassword").value = "";
-
     setTimeout(showLogin, 1200);
   } catch (error) {
     message.textContent = "Account creation is not available in this browser.";
