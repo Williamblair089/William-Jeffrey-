@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,21 +7,18 @@
 <title>Blair Nation Bank</title>
 <style>
 * { box-sizing: border-box; }
-
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #f1f5f9;
   color: #183153;
 }
-
 header {
   background: #092c50;
   color: white;
   text-align: center;
   padding: 25px 12px;
 }
-
 .container {
   max-width: 500px;
   margin: 25px auto;
@@ -32,7 +28,6 @@ header {
   border-radius: 12px;
   box-shadow: 0 3px 12px rgba(0,0,0,0.08);
 }
-
 input {
   width: 100%;
   padding: 14px;
@@ -41,7 +36,6 @@ input {
   border-radius: 7px;
   font-size: 16px;
 }
-
 button {
   display: block;
   width: 100%;
@@ -52,33 +46,25 @@ button {
   border: none;
   border-radius: 7px;
   font-size: 16px;
-  cursor: pointer;
 }
-
-button.secondary {
-  background: #64748b;
-}
-
+button.secondary { background: #64748b; }
 .balance {
   font-size: 32px;
   font-weight: bold;
   margin: 20px 0;
   color: #087443;
 }
-
 .notice {
   background: #fff4d6;
   padding: 12px;
   border-radius: 7px;
   font-size: 13px;
 }
-
 .message {
   color: #b42318;
   font-size: 14px;
   min-height: 20px;
 }
-
 .history-item {
   text-align: left;
   background: #f1f5f9;
@@ -87,24 +73,18 @@ button.secondary {
   border-radius: 7px;
   border-left: 4px solid #087443;
 }
-
 .history-amount {
   color: #087443;
   font-weight: bold;
   font-size: 17px;
 }
-
-.hidden {
-  display: none;
-}
-
+.hidden { display: none; }
 footer {
   text-align: center;
   padding: 20px;
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -122,7 +102,7 @@ footer {
 
 <div class="container hidden" id="register">
   <h2>Create Your Account</h2>
-  <input id="newUsername" type="text" placeholder="Choose a username">
+  <input id="newUsername" placeholder="Choose a username">
   <input id="newPassword" type="password" placeholder="Create a password">
   <input id="confirmPassword" type="password" placeholder="Confirm password">
   <button onclick="createAccount()">Create Account</button>
@@ -132,7 +112,7 @@ footer {
 
 <div class="container hidden" id="login">
   <h2>Login to Your Account</h2>
-  <input id="loginUsername" type="text" placeholder="Your username">
+  <input id="loginUsername" placeholder="Your username">
   <input id="loginPassword" type="password" placeholder="Your password">
   <button onclick="login()">Login</button>
   <button class="secondary" onclick="showRegister()">Create Account</button>
@@ -144,9 +124,7 @@ footer {
   <h2>Welcome, <span id="displayUsername"></span>!</h2>
   <p>Your Demo Account Balance</p>
   <div class="balance">$400,000.00</div>
-  <p class="notice">
-    Demonstration balance only. No real money is held or available.
-  </p>
+  <p class="notice">Fictional demonstration balance only. No real money is held or available.</p>
   <button onclick="showHistory()">Transaction History</button>
   <button onclick="showAccount()">My Account</button>
   <button onclick="logout()">Log Out</button>
@@ -154,60 +132,57 @@ footer {
 
 <div class="container hidden" id="history">
   <h2>Transaction History</h2>
-  <p class="notice">
-    All transactions below are fictional examples for demonstration purposes.
-  </p>
+  <p class="notice">All names and transactions below are fictional examples.</p>
 
   <div class="history-item">
-    <strong>Demo Credit 01</strong>
-    <p>December 1, 2026</p>
+    <strong>From: James Anderson</strong>
+    <p>Demo Credit 01 · December 1, 2026</p>
     <div class="history-amount">+$45,000.00</div>
   </div>
 
   <div class="history-item">
-    <strong>Demo Credit 02</strong>
-    <p>December 2, 2026</p>
+    <strong>From: Michael Johnson</strong>
+    <p>Demo Credit 02 · December 2, 2026</p>
     <div class="history-amount">+$65,000.00</div>
   </div>
 
   <div class="history-item">
-    <strong>Demo Credit 03</strong>
-    <p>December 3, 2026</p>
+    <strong>From: Robert Williams</strong>
+    <p>Demo Credit 03 · December 3, 2026</p>
     <div class="history-amount">+$35,000.00</div>
   </div>
 
   <div class="history-item">
-    <strong>Demo Credit 04</strong>
-    <p>December 4, 2026</p>
+    <strong>From: David Brown</strong>
+    <p>Demo Credit 04 · December 4, 2026</p>
     <div class="history-amount">+$80,000.00</div>
   </div>
 
   <div class="history-item">
-    <strong>Demo Credit 05</strong>
-    <p>December 5, 2026</p>
+    <strong>From: Christopher Davis</strong>
+    <p>Demo Credit 05 · December 5, 2026</p>
     <div class="history-amount">+$40,000.00</div>
   </div>
 
   <div class="history-item">
-    <strong>Demo Credit 06</strong>
-    <p>December 6, 2026</p>
+    <strong>From: Daniel Miller</strong>
+    <p>Demo Credit 06 · December 6, 2026</p>
     <div class="history-amount">+$55,000.00</div>
   </div>
 
   <div class="history-item">
-    <strong>Demo Credit 07</strong>
-    <p>December 7, 2026</p>
+    <strong>From: Matthew Wilson</strong>
+    <p>Demo Credit 07 · December 7, 2026</p>
     <div class="history-amount">+$30,000.00</div>
   </div>
 
   <div class="history-item">
-    <strong>Demo Credit 08</strong>
-    <p>December 7, 2026</p>
+    <strong>From: Andrew Taylor</strong>
+    <p>Demo Credit 08 · December 7, 2026</p>
     <div class="history-amount">+$50,000.00</div>
   </div>
 
   <h3>Total Demo Credits: $400,000.00</h3>
-
   <button onclick="showDashboard()">Back to Dashboard</button>
 </div>
 
@@ -231,48 +206,38 @@ function hideAll() {
     section.classList.add("hidden");
   });
 }
-
 function showWelcome() {
   hideAll();
   document.getElementById("welcome").classList.remove("hidden");
 }
-
 function showRegister() {
   hideAll();
   document.getElementById("register").classList.remove("hidden");
 }
-
 function showLogin() {
   hideAll();
   document.getElementById("login").classList.remove("hidden");
 }
-
 function showDashboard() {
   hideAll();
   document.getElementById("dashboard").classList.remove("hidden");
 }
-
 function showHistory() {
   hideAll();
   document.getElementById("history").classList.remove("hidden");
 }
-
 function showAccount() {
   document.getElementById("accountUsername").textContent =
-    localStorage.getItem("blairUsername");
+    localStorage.getItem("blairUsername") || "";
   hideAll();
   document.getElementById("account").classList.remove("hidden");
 }
-
 async function hashPassword(password) {
   const data = new TextEncoder().encode(password);
   const hash = await crypto.subtle.digest("SHA-256", data);
   return Array.from(new Uint8Array(hash))
-    .map(function(byte) {
-      return byte.toString(16).padStart(2, "0");
-    }).join("");
+    .map(byte => byte.toString(16).padStart(2, "0")).join("");
 }
-
 async function createAccount() {
   const username = document.getElementById("newUsername").value.trim();
   const password = document.getElementById("newPassword").value;
@@ -283,27 +248,18 @@ async function createAccount() {
     message.textContent = "Please complete all fields.";
     return;
   }
-
-  if (username.length < 3) {
-    message.textContent = "Username must have at least 3 characters.";
+  if (username.length < 3 || password.length < 6) {
+    message.textContent = "Username needs 3 characters and password needs 6.";
     return;
   }
-
-  if (password.length < 6) {
-    message.textContent = "Password must have at least 6 characters.";
-    return;
-  }
-
   if (password !== confirm) {
     message.textContent = "Passwords do not match.";
     return;
   }
-
   if (localStorage.getItem("blairPasswordHash")) {
     message.textContent = "An account already exists in this browser.";
     return;
   }
-
   try {
     const passwordHash = await hashPassword(password);
     localStorage.setItem("blairUsername", username);
@@ -315,12 +271,10 @@ async function createAccount() {
     message.textContent = "Account creation is not available in this browser.";
   }
 }
-
 async function login() {
   const username = document.getElementById("loginUsername").value.trim();
   const password = document.getElementById("loginPassword").value;
   const message = document.getElementById("loginMessage");
-
   const savedUsername = localStorage.getItem("blairUsername");
   const savedHash = localStorage.getItem("blairPasswordHash");
 
@@ -328,10 +282,8 @@ async function login() {
     message.textContent = "Please create an account first.";
     return;
   }
-
   try {
     const enteredHash = await hashPassword(password);
-
     if (username === savedUsername && enteredHash === savedHash) {
       sessionStorage.setItem("blairLoggedIn", "yes");
       document.getElementById("displayUsername").textContent = savedUsername;
@@ -345,14 +297,12 @@ async function login() {
     message.textContent = "Login is not available in this browser.";
   }
 }
-
 function logout() {
   sessionStorage.removeItem("blairLoggedIn");
   document.getElementById("loginUsername").value = "";
   document.getElementById("loginPassword").value = "";
   showLogin();
 }
-
 if (sessionStorage.getItem("blairLoggedIn") === "yes" &&
     localStorage.getItem("blairUsername")) {
   document.getElementById("displayUsername").textContent =
@@ -362,6 +312,5 @@ if (sessionStorage.getItem("blairLoggedIn") === "yes" &&
   showWelcome();
 }
 </script>
-
 </body>
 </html>
