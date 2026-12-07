@@ -1,10 +1,14 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blair Nation Bank</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 * { box-sizing: border-box; }
 body {
@@ -46,8 +50,10 @@ button {
   border: none;
   border-radius: 7px;
   font-size: 16px;
+  cursor: pointer;
 }
 button.secondary { background: #64748b; }
+button:disabled { opacity: .6; }
 .balance {
   font-size: 32px;
   font-weight: bold;
@@ -85,6 +91,7 @@ footer {
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -97,24 +104,25 @@ footer {
   <p>Your banking experience starts here.</p>
   <button onclick="showLogin()">Login</button>
   <button onclick="showRegister()">Create Account</button>
-  <p class="notice">Demonstration bank only. No real banking services.</p>
+  <p class="notice">Fictional demonstration banking website. No real banking services.</p>
 </div>
 
 <div class="container hidden" id="register">
   <h2>Create Your Account</h2>
-  <input id="newUsername" placeholder="Choose a username">
-  <input id="newPassword" type="password" placeholder="Create a password">
-  <input id="confirmPassword" type="password" placeholder="Confirm password">
-  <button onclick="createAccount()">Create Account</button>
+  <input id="newUsername" placeholder="Your full name" autocomplete="name">
+  <input id="newEmail" type="email" placeholder="Your email address" autocomplete="email">
+  <input id="newPassword" type="password" placeholder="Create a password" autocomplete="new-password">
+  <input id="confirmPassword" type="password" placeholder="Confirm password" autocomplete="new-password">
+  <button id="registerButton" onclick="createAccount()">Create Account</button>
   <button class="secondary" onclick="showLogin()">Back to Login</button>
   <p class="message" id="registerMessage"></p>
 </div>
 
 <div class="container hidden" id="login">
   <h2>Login to Your Account</h2>
-  <input id="loginUsername" placeholder="Your username">
-  <input id="loginPassword" type="password" placeholder="Your password">
-  <button onclick="login()">Login</button>
+  <input id="loginEmail" type="email" placeholder="Your email address" autocomplete="email">
+  <input id="loginPassword" type="password" placeholder="Your password" autocomplete="current-password">
+  <button id="loginButton" onclick="login()">Login</button>
   <button class="secondary" onclick="showRegister()">Create Account</button>
   <button class="secondary" onclick="showWelcome()">Back</button>
   <p class="message" id="loginMessage"></p>
@@ -132,50 +140,43 @@ footer {
 
 <div class="container hidden" id="history">
   <h2>Transaction History</h2>
-  <p class="notice">All names and transactions below are fictional examples.</p>
+  <p class="notice">These are fictional sample transactions, not actual customer deposits or transfers.</p>
 
   <div class="history-item">
     <strong>From: James Anderson</strong>
     <p>Demo Credit 01 · December 1, 2026</p>
     <div class="history-amount">+$45,000.00</div>
   </div>
-
   <div class="history-item">
     <strong>From: Michael Johnson</strong>
     <p>Demo Credit 02 · December 2, 2026</p>
     <div class="history-amount">+$65,000.00</div>
   </div>
-
   <div class="history-item">
     <strong>From: Robert Williams</strong>
     <p>Demo Credit 03 · December 3, 2026</p>
     <div class="history-amount">+$35,000.00</div>
   </div>
-
   <div class="history-item">
     <strong>From: David Brown</strong>
     <p>Demo Credit 04 · December 4, 2026</p>
     <div class="history-amount">+$80,000.00</div>
   </div>
-
   <div class="history-item">
     <strong>From: Christopher Davis</strong>
     <p>Demo Credit 05 · December 5, 2026</p>
     <div class="history-amount">+$40,000.00</div>
   </div>
-
   <div class="history-item">
     <strong>From: Daniel Miller</strong>
     <p>Demo Credit 06 · December 6, 2026</p>
     <div class="history-amount">+$55,000.00</div>
   </div>
-
   <div class="history-item">
     <strong>From: Matthew Wilson</strong>
     <p>Demo Credit 07 · December 7, 2026</p>
     <div class="history-amount">+$30,000.00</div>
   </div>
-
   <div class="history-item">
     <strong>From: Andrew Taylor</strong>
     <p>Demo Credit 08 · December 7, 2026</p>
@@ -188,8 +189,10 @@ footer {
 
 <div class="container hidden" id="account">
   <h2>My Account</h2>
-  <p>Username:</p>
+  <p>Full Name:</p>
   <h3 id="accountUsername"></h3>
+  <p>Email Address:</p>
+  <h3 id="accountEmail"></h3>
   <p>Account Type: Demo Account</p>
   <p>Demo Balance: $400,000.00</p>
   <button onclick="showDashboard()">Back to Dashboard</button>
@@ -201,116 +204,213 @@ footer {
 </footer>
 
 <script>
+const SUPABASE_URL = "https://nlekrooayvstblqlhdos.supabase.co";
+
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5sZWtyb29heXZzdGJscWxoZG9zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NDYxODAsImV4cCI6MjExMjIyMjE4MH0.OF1h5V1E-zfbQe9IUxQM7yvBuXAZ6ABPX7x6O_nsPK8";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let currentUser = null;
+
 function hideAll() {
-  document.querySelectorAll(".container").forEach(function(section) {
+  document.querySelectorAll(".container").forEach(section => {
     section.classList.add("hidden");
   });
 }
+
 function showWelcome() {
   hideAll();
   document.getElementById("welcome").classList.remove("hidden");
 }
+
 function showRegister() {
   hideAll();
   document.getElementById("register").classList.remove("hidden");
 }
+
 function showLogin() {
   hideAll();
   document.getElementById("login").classList.remove("hidden");
 }
+
 function showDashboard() {
+  if (!currentUser) return showLogin();
+
+  const name =
+    currentUser.user_metadata?.full_name ||
+    currentUser.email;
+
+  document.getElementById("displayUsername").textContent = name;
+
   hideAll();
   document.getElementById("dashboard").classList.remove("hidden");
 }
+
 function showHistory() {
   hideAll();
   document.getElementById("history").classList.remove("hidden");
 }
+
 function showAccount() {
+  if (!currentUser) return showLogin();
+
   document.getElementById("accountUsername").textContent =
-    localStorage.getItem("blairUsername") || "";
+    currentUser.user_metadata?.full_name || "Not provided";
+
+  document.getElementById("accountEmail").textContent =
+    currentUser.email || "";
+
   hideAll();
   document.getElementById("account").classList.remove("hidden");
 }
-async function hashPassword(password) {
-  const data = new TextEncoder().encode(password);
-  const hash = await crypto.subtle.digest("SHA-256", data);
-  return Array.from(new Uint8Array(hash))
-    .map(byte => byte.toString(16).padStart(2, "0")).join("");
-}
+
 async function createAccount() {
-  const username = document.getElementById("newUsername").value.trim();
+  const name = document.getElementById("newUsername").value.trim();
+  const email = document.getElementById("newEmail").value.trim();
   const password = document.getElementById("newPassword").value;
   const confirm = document.getElementById("confirmPassword").value;
   const message = document.getElementById("registerMessage");
+  const button = document.getElementById("registerButton");
 
-  if (!username || !password || !confirm) {
+  message.style.color = "#b42318";
+
+  if (!name || !email || !password || !confirm) {
     message.textContent = "Please complete all fields.";
     return;
   }
-  if (username.length < 3 || password.length < 6) {
-    message.textContent = "Username needs 3 characters and password needs 6.";
+
+  if (password.length < 8) {
+    message.textContent = "Password must contain at least 8 characters.";
     return;
   }
+
   if (password !== confirm) {
     message.textContent = "Passwords do not match.";
     return;
   }
-  if (localStorage.getItem("blairPasswordHash")) {
-    message.textContent = "An account already exists in this browser.";
-    return;
-  }
-  try {
-    const passwordHash = await hashPassword(password);
-    localStorage.setItem("blairUsername", username);
-    localStorage.setItem("blairPasswordHash", passwordHash);
-    message.style.color = "green";
-    message.textContent = "Account created! You can now log in.";
-    setTimeout(showLogin, 1200);
-  } catch (error) {
-    message.textContent = "Account creation is not available in this browser.";
-  }
-}
-async function login() {
-  const username = document.getElementById("loginUsername").value.trim();
-  const password = document.getElementById("loginPassword").value;
-  const message = document.getElementById("loginMessage");
-  const savedUsername = localStorage.getItem("blairUsername");
-  const savedHash = localStorage.getItem("blairPasswordHash");
 
-  if (!savedUsername || !savedHash) {
-    message.textContent = "Please create an account first.";
-    return;
-  }
+  button.disabled = true;
+  message.textContent = "Creating your account...";
+
   try {
-    const enteredHash = await hashPassword(password);
-    if (username === savedUsername && enteredHash === savedHash) {
-      sessionStorage.setItem("blairLoggedIn", "yes");
-      document.getElementById("displayUsername").textContent = savedUsername;
-      document.getElementById("loginPassword").value = "";
-      message.textContent = "";
+    const { data, error } = await db.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        data: {
+          full_name: name
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session && data.user) {
+      currentUser = data.user;
+      message.style.color = "green";
+      message.textContent = "Account created successfully!";
+      document.getElementById("newPassword").value = "";
+      document.getElementById("confirmPassword").value = "";
       showDashboard();
     } else {
-      message.textContent = "Incorrect username or password.";
+      message.style.color = "green";
+      message.textContent =
+        "Registration successful! Please check your email and confirm your account before logging in.";
     }
+
   } catch (error) {
-    message.textContent = "Login is not available in this browser.";
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
   }
 }
-function logout() {
-  sessionStorage.removeItem("blairLoggedIn");
-  document.getElementById("loginUsername").value = "";
+
+async function login() {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const message = document.getElementById("loginMessage");
+  const button = document.getElementById("loginButton");
+
+  message.style.color = "#b42318";
+
+  if (!email || !password) {
+    message.textContent = "Enter your email and password.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Signing in...";
+
+  try {
+    const { data, error } = await db.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) throw error;
+
+    currentUser = data.user;
+    document.getElementById("loginPassword").value = "";
+    message.textContent = "";
+
+    showDashboard();
+
+  } catch (error) {
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function logout() {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    alert("Could not log out: " + error.message);
+    return;
+  }
+
+  currentUser = null;
+  document.getElementById("loginEmail").value = "";
   document.getElementById("loginPassword").value = "";
+
   showLogin();
 }
-if (sessionStorage.getItem("blairLoggedIn") === "yes" &&
-    localStorage.getItem("blairUsername")) {
-  document.getElementById("displayUsername").textContent =
-    localStorage.getItem("blairUsername");
-  showDashboard();
-} else {
-  showWelcome();
+
+async function initializeApp() {
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    showWelcome();
+    return;
+  }
+
+  currentUser = data.session?.user || null;
+
+  if (currentUser) {
+    showDashboard();
+  } else {
+    showWelcome();
+  }
 }
+
+db.auth.onAuthStateChange((event, session) => {
+  currentUser = session?.user || null;
+
+  if (event === "SIGNED_IN" && currentUser) {
+    showDashboard();
+  }
+
+  if (event === "SIGNED_OUT") {
+    showWelcome();
+  }
+});
+
+initializeApp();
 </script>
+
 </body>
 </html>
