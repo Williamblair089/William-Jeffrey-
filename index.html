@@ -1,12 +1,16 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blair Nation Bank</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -19,16 +23,26 @@ header {
   background: #092c50;
   color: white;
   text-align: center;
-  padding: 30px 15px;
+  padding: 25px 12px;
 }
 
 .container {
-  max-width: 500px;
-  margin: 30px auto;
+  max-width: 480px;
+  margin: 25px auto;
   padding: 25px 20px;
   background: white;
   text-align: center;
   border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 16px;
 }
 
 button {
@@ -44,8 +58,12 @@ button {
   cursor: pointer;
 }
 
+button.secondary {
+  background: #64748b;
+}
+
 .balance {
-  font-size: 30px;
+  font-size: 32px;
   font-weight: bold;
   margin: 20px 0;
 }
@@ -57,13 +75,27 @@ button {
   font-size: 13px;
 }
 
-footer {
-  text-align: center;
-  padding: 20px;
+.message {
+  color: #b42318;
+  font-size: 14px;
+  min-height: 20px;
+}
+
+.history-item {
+  text-align: left;
+  background: #f1f5f9;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 7px;
 }
 
 .hidden {
   display: none;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
 }
 </style>
 </head>
@@ -73,27 +105,62 @@ footer {
 <header>
   <h1>BLAIR NATION BANK</h1>
   <p>Your Banking Made Simple</p>
-  <p>Your Banking Experience Starts Here</p>
 </header>
 
 <div class="container" id="welcome">
-  <h2>Welcome Back, William Jeffrey!</h2>
-  <p>Welcome to Blair Nation Bank.</p>
+  <h2>Welcome to Blair Nation Bank</h2>
   <p>Your banking experience starts here.</p>
-  <button onclick="showDashboard()">Get Started</button>
+  <button onclick="showLogin()">Login</button>
+  <button onclick="showRegister()">Create Account</button>
+  <p class="notice">Demonstration bank only. No real banking services.</p>
+</div>
+
+<div class="container hidden" id="register">
+  <h2>Create Your Account</h2>
+  <input id="newUsername" type="text" placeholder="Choose a username" autocomplete="username">
+  <input id="newPassword" type="password" placeholder="Create a password" autocomplete="new-password">
+  <input id="confirmPassword" type="password" placeholder="Confirm password" autocomplete="new-password">
+  <button onclick="createAccount()">Create Account</button>
+  <button class="secondary" onclick="showLogin()">Back to Login</button>
+  <p class="message" id="registerMessage"></p>
+</div>
+
+<div class="container hidden" id="login">
+  <h2>Login to Your Account</h2>
+  <input id="loginUsername" type="text" placeholder="Your username" autocomplete="username">
+  <input id="loginPassword" type="password" placeholder="Your password" autocomplete="current-password">
+  <button onclick="login()">Login</button>
+  <button class="secondary" onclick="showRegister()">Create Account</button>
+  <button class="secondary" onclick="showWelcome()">Back</button>
+  <p class="message" id="loginMessage"></p>
 </div>
 
 <div class="container hidden" id="dashboard">
-  <h2>Welcome, William Jeffrey!</h2>
+  <h2>Welcome, <span id="displayUsername"></span>!</h2>
   <p>Your Demo Account Balance</p>
   <div class="balance">$0.00</div>
   <p class="notice">
-    Demo account only. No real money or banking transactions are available.
+    This is a demonstration account. No real money or banking transactions are available.
   </p>
-  <button onclick="demoMessage('Send Money')">Send Money</button>
-  <button onclick="demoMessage('Transaction History')">Transaction History</button>
-  <button onclick="demoMessage('My Account')">My Account</button>
-  <button onclick="showWelcome()">Log Out</button>
+  <button onclick="showHistory()">Transaction History</button>
+  <button onclick="showAccount()">My Account</button>
+  <button onclick="logout()">Log Out</button>
+</div>
+
+<div class="container hidden" id="history">
+  <h2>Transaction History</h2>
+  <div id="historyList"></div>
+  <p class="notice">This is demonstration history only. No real transactions are recorded.</p>
+  <button onclick="showDashboard()">Back to Dashboard</button>
+</div>
+
+<div class="container hidden" id="account">
+  <h2>My Account</h2>
+  <p>Username:</p>
+  <h3 id="accountUsername"></h3>
+  <p>Account Type: Demo Account</p>
+  <p>Account Balance: $0.00</p>
+  <button onclick="showDashboard()">Back to Dashboard</button>
 </div>
 
 <footer>
@@ -101,18 +168,148 @@ footer {
 </footer>
 
 <script>
-function showDashboard() {
-  document.getElementById("welcome").classList.add("hidden");
-  document.getElementById("dashboard").classList.remove("hidden");
+function hideAll() {
+  document.querySelectorAll(".container").forEach(function(section) {
+    section.classList.add("hidden");
+  });
 }
 
 function showWelcome() {
-  document.getElementById("dashboard").classList.add("hidden");
+  hideAll();
   document.getElementById("welcome").classList.remove("hidden");
 }
 
-function demoMessage(feature) {
-  alert(feature + " is a demonstration feature only.");
+function showRegister() {
+  hideAll();
+  document.getElementById("register").classList.remove("hidden");
+}
+
+function showLogin() {
+  hideAll();
+  document.getElementById("login").classList.remove("hidden");
+}
+
+function showDashboard() {
+  hideAll();
+  document.getElementById("dashboard").classList.remove("hidden");
+}
+
+function showHistory() {
+  hideAll();
+  document.getElementById("history").classList.remove("hidden");
+  document.getElementById("historyList").innerHTML =
+    '<p>No demonstration transactions yet.</p>';
+}
+
+function showAccount() {
+  hideAll();
+  document.getElementById("accountUsername").textContent =
+    localStorage.getItem("blairUsername");
+  document.getElementById("account").classList.remove("hidden");
+}
+
+async function hashPassword(password) {
+  const data = new TextEncoder().encode(password);
+  const hash = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(hash))
+    .map(function(byte) {
+      return byte.toString(16).padStart(2, "0");
+    }).join("");
+}
+
+async function createAccount() {
+  const username = document.getElementById("newUsername").value.trim();
+  const password = document.getElementById("newPassword").value;
+  const confirm = document.getElementById("confirmPassword").value;
+  const message = document.getElementById("registerMessage");
+
+  if (!username || !password || !confirm) {
+    message.textContent = "Please complete all fields.";
+    return;
+  }
+
+  if (username.length < 3) {
+    message.textContent = "Username must have at least 3 characters.";
+    return;
+  }
+
+  if (password.length < 6) {
+    message.textContent = "Password must have at least 6 characters.";
+    return;
+  }
+
+  if (password !== confirm) {
+    message.textContent = "Passwords do not match.";
+    return;
+  }
+
+  if (localStorage.getItem("blairPasswordHash")) {
+    message.textContent = "An account already exists in this browser.";
+    return;
+  }
+
+  try {
+    const passwordHash = await hashPassword(password);
+    localStorage.setItem("blairUsername", username);
+    localStorage.setItem("blairPasswordHash", passwordHash);
+    message.style.color = "green";
+    message.textContent = "Account created! You can now log in.";
+
+    document.getElementById("loginUsername").value = username;
+    document.getElementById("newUsername").value = "";
+    document.getElementById("newPassword").value = "";
+    document.getElementById("confirmPassword").value = "";
+
+    setTimeout(showLogin, 1200);
+  } catch (error) {
+    message.textContent = "Account creation is not available in this browser.";
+  }
+}
+
+async function login() {
+  const username = document.getElementById("loginUsername").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const message = document.getElementById("loginMessage");
+
+  const savedUsername = localStorage.getItem("blairUsername");
+  const savedHash = localStorage.getItem("blairPasswordHash");
+
+  if (!savedUsername || !savedHash) {
+    message.textContent = "Please create an account first.";
+    return;
+  }
+
+  try {
+    const enteredHash = await hashPassword(password);
+
+    if (username === savedUsername && enteredHash === savedHash) {
+      sessionStorage.setItem("blairLoggedIn", "yes");
+      document.getElementById("displayUsername").textContent = savedUsername;
+      document.getElementById("loginPassword").value = "";
+      message.textContent = "";
+      showDashboard();
+    } else {
+      message.textContent = "Incorrect username or password.";
+    }
+  } catch (error) {
+    message.textContent = "Login is not available in this browser.";
+  }
+}
+
+function logout() {
+  sessionStorage.removeItem("blairLoggedIn");
+  document.getElementById("loginUsername").value = "";
+  document.getElementById("loginPassword").value = "";
+  showLogin();
+}
+
+if (sessionStorage.getItem("blairLoggedIn") === "yes" &&
+    localStorage.getItem("blairUsername")) {
+  document.getElementById("displayUsername").textContent =
+    localStorage.getItem("blairUsername");
+  showDashboard();
+} else {
+  showWelcome();
 }
 </script>
 
