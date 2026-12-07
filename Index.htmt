@@ -1,1 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blair Nation Bank</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #183153;
+}
+header {
+  background: #092c50;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+}
+.container {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 25px 20px;
+  background: white;
+  text-align: center;
+  border-radius: 12px;
+}
+button {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  padding: 15px;
+  background: #092c50;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.balance {
+  font-size: 30px;
+  font-weight: bold;
+  margin: 20px 0;
+}
+.notice {
+  background: #fff4d6;
+  padding: 12px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+}
+.hidden { display: none; }
+</style>
+</head>
+<body>
 
+<header>
+  <h1>BLAIR NATION BANK</h1>
+  <p>Your Banking Made Simple</p>
+  <p>Your Banking Experience Starts Here</p>
+</header>
+
+<div class="container" id="welcome">
+  <h2>Welcome Back, William Jeffrey!</h2>
+  <p>Welcome to Blair Nation Bank.</p>
+  <p>Your banking experience starts here.</p>
+  <button onclick="showDashboard()">Get Started</button>
+</div>
+
+<div class="container hidden" id="dashboard">
+  <h2>Welcome, William Jeffrey!</h2>
+  <p>Your Demo Account Balance</p>
+  <div class="balance">$0.00</div>
+  <p class="notice">Demo account only. No real money or banking transactions are available.</p>
+  <button onclick="demoMessage('Send Money')">Send Money</button>
+  <button onclick="demoMessage('Transaction History')">Transaction History</button>
+  <button onclick="demoMessage('My Account')">My Account</button>
+  <button onclick="showWelcome()">Log Out</button>
+</div>
+
+<footer>
+  © 2026 Blair Nation Bank. All Rights Reserved.
+</footer>
+
+<script>
+function showDashboard() {
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+}
+function showWelcome() {
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("welcome").classList.remove("hidden");
+}
+function demoMessage(feature) {
+  alert(feature + " is a demonstration feature only.");
+}
+</script>
+
+</body>
+</html>
